@@ -1,14 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- catalogo.xsl: el "traductor" que convierte datos.xml en HTML visible. -->
+
 <xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 
-  <!-- Le decimos que el resultado será HTML -->
+ 
   <xsl:output method="html" encoding="UTF-8" indent="yes"/>
 
-  <!-- Esta plantilla se aplica a la raíz <catalogo> del XML -->
   <xsl:template match="/catalogo">
 
-    <!-- count() cuenta cuántos productos hay -->
+ 
     <p class="resumen">
       Mostrando <strong><xsl:value-of select="count(producto)"/></strong> productos
     </p>
