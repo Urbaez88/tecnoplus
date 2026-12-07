@@ -1,0 +1,513 @@
+/* ==========================================================
+   TecnoPlus - Hoja de estilos externa
+   ========================================================== */
+
+/* ----------------------------------------------------------
+   1. VARIABLES CSS (:root)
+   Aquí guardamos los colores y medidas en un solo lugar.
+   Si quieres cambiar el color de toda la web, lo cambias aquí.
+   Se usan así: var(--color-principal)
+   ---------------------------------------------------------- */
+:root {
+  --color-principal: #0b5ed7;
+  --color-principal-oscuro: #08418f;
+  --color-acento: #ffb703;
+  --color-fondo: #f4f7fb;
+  --color-tarjeta: #ffffff;
+  --color-texto: #1f2937;
+  --color-texto-suave: #5b6676;
+  --color-borde: #d9e0ea;
+  --color-error: #c62828;
+  --color-ok: #2e7d32;
+
+  --radio: 12px;
+  --sombra: 0 4px 14px rgba(0, 0, 0, 0.08);
+  --espacio: 1rem;
+  --ancho-maximo: 1100px;
+  --transicion: 0.3s ease;
+}
+
+/* ----------------------------------------------------------
+   2. ESTILOS BASE (para toda la página)
+   ---------------------------------------------------------- */
+
+/* Hace que el ancho de las cajas incluya el padding y el borde */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+
+  /* FLEXBOX en el body: el pie de página siempre queda abajo */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+  padding: var(--espacio);
+}
+
+h1, h2, h3 {
+  line-height: 1.25;
+  color: var(--color-principal-oscuro);
+}
+
+a {
+  color: var(--color-principal);
+}
+
+/* ----------------------------------------------------------
+   3. CABECERA Y MENÚ (usa FLEXBOX)
+   ---------------------------------------------------------- */
+.cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--espacio);
+  padding: var(--espacio) 1.5rem;
+  background-color: var(--color-principal-oscuro);
+  box-shadow: var(--sombra);
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--color-acento);
+}
+
+.menu {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu a {
+  display: block;
+  padding: 0.5rem 1rem;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background-color var(--transicion), color var(--transicion);
+}
+
+.menu a:hover,
+.menu a:focus {
+  background-color: var(--color-principal);
+}
+
+/* Resalta la página donde estás (por el aria-current del HTML) */
+.menu a[aria-current="page"] {
+  background-color: var(--color-acento);
+  color: #1f2937;
+  font-weight: 600;
+}
+
+/* ----------------------------------------------------------
+   4. BOTONES
+   ---------------------------------------------------------- */
+.boton {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1f2937;
+  background-color: var(--color-acento);
+  border: none;
+  border-radius: var(--radio);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--transicion), box-shadow var(--transicion), background-color var(--transicion);
+}
+
+.boton:hover,
+.boton:focus {
+  transform: translateY(-3px);
+  box-shadow: var(--sombra);
+  background-color: #ffc933;
+}
+
+/* ----------------------------------------------------------
+   5. PORTADA (index.html) con ANIMACIÓN
+   ---------------------------------------------------------- */
+
+/* @keyframes define los pasos de una animación */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.portada {
+  padding: 3rem 1.5rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--color-principal), var(--color-principal-oscuro));
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  animation: aparecer 0.9s ease both;
+}
+
+.portada h1 {
+  margin-top: 0;
+  color: #ffffff;
+}
+
+/* ----------------------------------------------------------
+   6. TARJETAS (usa FLEXBOX en móvil y GRID en escritorio)
+   ---------------------------------------------------------- */
+.tarjetas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio);
+}
+
+.tarjeta {
+  padding: 1.5rem;
+  margin-bottom: var(--espacio);
+  background-color: var(--color-tarjeta);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  transition: transform var(--transicion), box-shadow var(--transicion);
+}
+
+.tarjeta:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+}
+
+.tarjetas .tarjeta {
+  margin-bottom: 0;
+}
+
+.tarjeta h2,
+.tarjeta h3 {
+  margin-top: 0;
+}
+
+/* ----------------------------------------------------------
+   7. TABLA ACCESIBLE (about.html)
+   ---------------------------------------------------------- */
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--color-tarjeta);
+  border-radius: var(--radio);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+}
+
+.tabla caption {
+  padding: 0.75rem;
+  font-weight: 700;
+  text-align: left;
+  color: var(--color-principal-oscuro);
+}
+
+.tabla th,
+.tabla td {
+  padding: 0.8rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.tabla thead th {
+  color: #ffffff;
+  background-color: var(--color-principal);
+}
+
+.tabla tbody th {
+  background-color: #eef3fb;
+}
+
+.tabla tbody tr {
+  transition: background-color var(--transicion);
+}
+
+.tabla tbody tr:hover {
+  background-color: #fff6dc;
+}
+
+.nota {
+  font-size: 0.9rem;
+  color: var(--color-texto-suave);
+}
+
+/* ----------------------------------------------------------
+   8. FORMULARIO (contact.html)
+   ---------------------------------------------------------- */
+.formulario {
+  max-width: 650px;
+  padding: 1.5rem;
+  background-color: var(--color-tarjeta);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1.1rem;
+}
+
+.campo label {
+  font-weight: 600;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  padding: 0.7rem;
+  font-family: inherit;
+  font-size: 1rem;
+  border: 2px solid var(--color-borde);
+  border-radius: 8px;
+  transition: border-color var(--transicion), box-shadow var(--transicion);
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: none;
+  border-color: var(--color-principal);
+  box-shadow: 0 0 0 4px rgba(11, 94, 215, 0.2);
+}
+
+/* Borde verde o rojo según la validación (solo después de escribir) */
+.campo input:user-valid,
+.campo textarea:user-valid,
+.campo select:user-valid {
+  border-color: var(--color-ok);
+}
+
+.campo input:user-invalid,
+.campo textarea:user-invalid,
+.campo select:user-invalid {
+  border-color: var(--color-error);
+}
+
+.campo-check {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.campo-check input {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+#mensaje-estado {
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+/* ----------------------------------------------------------
+   8B. CATÁLOGO (lo genera el XSLT en catalog.html)
+   ---------------------------------------------------------- */
+.resumen {
+  color: var(--color-texto-suave);
+}
+
+/* GRID automático: crea tantas columnas como quepan (mínimo 250px cada una) */
+.productos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.2rem;
+}
+
+.producto {
+  display: flex;
+  flex-direction: column;
+  padding: 1.3rem;
+  background-color: var(--color-tarjeta);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  transition: transform var(--transicion), box-shadow var(--transicion);
+  animation: aparecer 0.6s ease both;
+}
+
+.producto:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+}
+
+.producto h2 {
+  margin: 0.6rem 0 0.2rem;
+  font-size: 1.2rem;
+}
+
+.etiqueta {
+  align-self: flex-start;
+  padding: 0.2rem 0.8rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--color-principal);
+  border-radius: 999px;
+}
+
+.marca,
+.descripcion {
+  margin: 0.2rem 0;
+  color: var(--color-texto-suave);
+}
+
+.descripcion {
+  flex: 1;
+}
+
+.precio {
+  margin: 0.8rem 0 0.2rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-principal-oscuro);
+}
+
+.stock {
+  margin: 0;
+  font-weight: 600;
+  color: var(--color-ok);
+}
+
+.stock.agotado {
+  color: var(--color-error);
+}
+
+/* ----------------------------------------------------------
+   9. PIE DE PÁGINA
+   ---------------------------------------------------------- */
+.pie {
+  padding: 1.5rem 1rem;
+  text-align: center;
+  color: #ffffff;
+  background-color: #333333;
+}
+
+.pie p {
+  margin: 0;
+}
+
+/* Lista de "Tecnologías usadas" (about.html) */
+.lista-tecnologias {
+  padding-left: 1.4rem;
+  line-height: 1.8;
+}
+
+.lista-tecnologias li::marker {
+  color: var(--color-principal);
+}
+
+/* ==========================================================
+   10. DISEÑO RESPONSIVE: 3 BREAKPOINTS
+   Un "breakpoint" es un ancho de pantalla donde el diseño cambia.
+   ========================================================== */
+
+/* ---- BREAKPOINT 1: MÓVIL (pantallas hasta 599px) ---- */
+@media (max-width: 599px) {
+  .cabecera {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .menu {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .portada {
+    padding: 2rem 1rem;
+  }
+
+  .portada h1 {
+    font-size: 1.6rem;
+  }
+
+  .boton {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* En pantallas pequeñas la tabla se puede deslizar sin romper el diseño */
+  .tabla {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+/* ---- BREAKPOINT 2: TABLET (de 600px a 1023px) ---- */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .tarjetas {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .tarjetas .tarjeta {
+    flex: 1 1 45%;
+  }
+
+  .portada h1 {
+    font-size: 2rem;
+  }
+}
+
+/* ---- BREAKPOINT 3: ESCRITORIO (desde 1024px) ---- */
+@media (min-width: 1024px) {
+  /* Aquí usamos GRID: 3 columnas iguales */
+  .tarjetas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .portada {
+    padding: 4.5rem 2rem;
+  }
+
+  .portada h1 {
+    font-size: 2.6rem;
+  }
+
+  .cabecera {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+}
+
+/* ----------------------------------------------------------
+   11. ACCESIBILIDAD: respeta a quien prefiere menos animaciones
+   ---------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

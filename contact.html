@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Escríbenos a TecnoPlus. Responderemos tu consulta lo antes posible.">
+  <title>TecnoPlus | Contacto</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <a href="index.html" class="logo">Tecno<span>Plus</span></a>
+    <nav aria-label="Menú principal">
+      <ul class="menu">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="about.html">Nosotros</a></li>
+        <li><a href="catalog.html">Catálogo</a></li>
+        <li><a href="contact.html" aria-current="page">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="contenido">
+      <h1>Contáctanos</h1>
+      <p>Llena el formulario y te responderemos pronto. Los campos con * son obligatorios.</p>
+
+      <!-- VALIDACIÓN HTML5 NATIVA:
+           required  = el campo no puede ir vacío
+           type="email" = revisa que parezca un correo
+           minlength / maxlength = largo mínimo y máximo
+           pattern = formato exacto con una expresión regular -->
+      <form id="formulario-contacto" class="formulario" action="#" method="post">
+
+        <div class="campo">
+          <label for="nombre">Nombre completo *</label>
+          <input type="text" id="nombre" name="nombre" required minlength="3" maxlength="60" autocomplete="name">
+        </div>
+
+        <div class="campo">
+          <label for="correo">Correo electrónico *</label>
+          <input type="email" id="correo" name="correo" required autocomplete="email">
+        </div>
+
+        <div class="campo">
+          <label for="telefono">Teléfono (opcional)</label>
+          <input type="tel" id="telefono" name="telefono" pattern="[0-9]{10}" placeholder="8095551234" title="Escribe 10 números sin espacios ni guiones" autocomplete="tel">
+        </div>
+
+        <div class="campo">
+          <label for="asunto">Asunto *</label>
+          <select id="asunto" name="asunto" required>
+            <option value="">Selecciona una opción</option>
+            <option value="compra">Quiero comprar un producto</option>
+            <option value="soporte">Soporte técnico</option>
+            <option value="garantia">Garantía</option>
+            <option value="otro">Otro</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="mensaje">Mensaje *</label>
+          <textarea id="mensaje" name="mensaje" rows="5" required minlength="10" maxlength="500"></textarea>
+        </div>
+
+        <div class="campo campo-check">
+          <input type="checkbox" id="acepto" name="acepto" required>
+          <label for="acepto">Acepto que me contacten por este medio *</label>
+        </div>
+
+        <button type="submit" class="boton">Enviar mensaje</button>
+
+        <!-- Aquí mostraremos un mensaje de éxito con JavaScript -->
+        <p id="mensaje-estado" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>&copy; 2026 Adrian Amado Urbaez Plata &middot; Ing. en Sistemas, UCATEBA &middot; Diseño de Páginas y Aplicaciones Web I</p>
+  </footer>
+
+  <!-- JavaScript del formulario (va al final para que la página cargue primero) -->
+  <script src="js/formulario.js"></script>
+
+</body>
+</html>

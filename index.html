@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!-- 1. Le dice al navegador que este archivo es HTML5 -->
+<html lang="es">
+<head>
+  <!-- 2. El <head> guarda información "invisible" de la página -->
+  <meta charset="UTF-8">
+  <!-- Hace que la página se adapte al ancho del celular (clave para responsive) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TecnoPlus: tienda de tecnología con laptops, celulares y accesorios.">
+  <title>TecnoPlus | Inicio</title>
+  <!-- Aquí se conecta la hoja de estilos externa (la crearemos en el Paso 3) -->
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- <header>: la cabecera del sitio (logo y menú) -->
+  <header class="cabecera">
+    <a href="index.html" class="logo">Tecno<span>Plus</span></a>
+
+    <!-- <nav>: el menú de navegación -->
+    <nav aria-label="Menú principal">
+      <ul class="menu">
+        <li><a href="index.html" aria-current="page">Inicio</a></li>
+        <li><a href="about.html">Nosotros</a></li>
+        <li><a href="catalog.html">Catálogo</a></li>
+        <li><a href="contact.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- <main>: el contenido principal (solo hay uno por página) -->
+  <main>
+
+    <!-- <section>: una sección con un tema, aquí la presentación -->
+    <section class="portada">
+      <h1>La tecnología que necesitas, al mejor precio</h1>
+      <p>Laptops, celulares, audífonos y accesorios con garantía y envío a todo el país.</p>
+      <a href="catalog.html" class="boton">Ver catálogo</a>
+    </section>
+
+    <section class="destacados">
+      <h2>¿Por qué comprar en TecnoPlus?</h2>
+
+      <div class="tarjetas">
+        <!-- <article>: un bloque que tiene sentido por sí solo -->
+        <article class="tarjeta">
+          <h3>Garantía real</h3>
+          <p>Todos nuestros productos incluyen garantía de fábrica y soporte técnico.</p>
+        </article>
+
+        <article class="tarjeta">
+          <h3>Envío rápido</h3>
+          <p>Recibe tu compra en tu casa en pocos días, con seguimiento del pedido.</p>
+        </article>
+
+        <article class="tarjeta">
+          <h3>Atención personalizada</h3>
+          <p>Te ayudamos a elegir el equipo ideal según tu presupuesto y uso.</p>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- <footer>: el pie de página -->
+  <footer class="pie">
+    <p>&copy; 2026 Adrian Amado Urbaez Plata &middot; Ing. en Sistemas, UCATEBA &middot; Diseño de Páginas y Aplicaciones Web I</p>
+  </footer>
+
+</body>
+</html>

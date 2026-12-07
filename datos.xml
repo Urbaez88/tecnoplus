@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- datos.xml: la "base de datos" del catálogo de TecnoPlus.
+     La línea xsi:noNamespaceSchemaLocation conecta este XML con sus reglas (datos.xsd). -->
+<catalogo xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:noNamespaceSchemaLocation="datos.xsd">
+
+  <producto id="p001">
+    <nombre>Laptop Nova 15</nombre>
+    <marca>Nova</marca>
+    <categoria>Laptops</categoria>
+    <precio>45990.00</precio>
+    <stock>8</stock>
+    <descripcion>Pantalla de 15.6 pulgadas, 16 GB de RAM y 512 GB de almacenamiento SSD.</descripcion>
+  </producto>
+
+  <producto id="p002">
+    <nombre>Laptop Orbix Air</nombre>
+    <marca>Orbix</marca>
+    <categoria>Laptops</categoria>
+    <precio>62500.00</precio>
+    <stock>3</stock>
+    <descripcion>Ultraliviana de 14 pulgadas, ideal para estudiar y trabajar con batería de larga duración.</descripcion>
+  </producto>
+
+  <producto id="p003">
+    <nombre>Celular Zenit X2</nombre>
+    <marca>Zenit</marca>
+    <categoria>Celulares</categoria>
+    <precio>18750.00</precio>
+    <stock>15</stock>
+    <descripcion>Pantalla de 6.5 pulgadas, cámara triple de 50 MP y 128 GB de almacenamiento.</descripcion>
+  </producto>
+
+  <producto id="p004">
+    <nombre>Celular Kora Lite</nombre>
+    <marca>Kora</marca>
+    <categoria>Celulares</categoria>
+    <precio>9990.00</precio>
+    <stock>0</stock>
+    <descripcion>Económico, con batería de 5000 mAh y carga rápida.</descripcion>
+  </producto>
+
+  <producto id="p005">
+    <nombre>Audífonos Orbix Buds</nombre>
+    <marca>Orbix</marca>
+    <categoria>Audio</categoria>
+    <precio>3490.00</precio>
+    <stock>25</stock>
+    <descripcion>Audífonos inalámbricos con cancelación de ruido y estuche de carga.</descripcion>
+  </producto>
+
+  <producto id="p006">
+    <nombre>Bocina Nova Boom</nombre>
+    <marca>Nova</marca>
+    <categoria>Audio</categoria>
+    <precio>2750.00</precio>
+    <stock>12</stock>
+    <descripcion>Bocina Bluetooth portátil resistente al agua con 12 horas de uso.</descripcion>
+  </producto>
+
+  <producto id="p007">
+    <nombre>Teclado Mecánico Kora K1</nombre>
+    <marca>Kora</marca>
+    <categoria>Gaming</categoria>
+    <precio>4200.00</precio>
+    <stock>10</stock>
+    <descripcion>Teclado mecánico con luces RGB y switches de respuesta rápida.</descripcion>
+  </producto>
+
+  <producto id="p008">
+    <nombre>Cargador Rápido Zenit 65W</nombre>
+    <marca>Zenit</marca>
+    <categoria>Accesorios</categoria>
+    <precio>1350.00</precio>
+    <stock>40</stock>
+    <descripcion>Cargador USB-C de 65 W compatible con laptops, tablets y celulares.</descripcion>
+  </producto>
+
+</catalogo>

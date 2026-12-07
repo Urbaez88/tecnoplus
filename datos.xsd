@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- datos.xsd: las REGLAS que debe cumplir datos.xml.
+     Define qué etiquetas existen, en qué orden y qué tipo de dato lleva cada una. -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+  <!-- Tipo propio: las categorías permitidas -->
+  <xs:simpleType name="tipoCategoria">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Laptops"/>
+      <xs:enumeration value="Celulares"/>
+      <xs:enumeration value="Audio"/>
+      <xs:enumeration value="Gaming"/>
+      <xs:enumeration value="Accesorios"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Tipo propio: el precio no puede ser negativo -->
+  <xs:simpleType name="tipoPrecio">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="0"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Elemento raíz: <catalogo> con mínimo 6 productos -->
+  <xs:element name="catalogo">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="producto" minOccurs="6" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="nombre" type="xs:string"/>
+              <xs:element name="marca" type="xs:string"/>
+              <xs:element name="categoria" type="tipoCategoria"/>
+              <xs:element name="precio" type="tipoPrecio"/>
+              <xs:element name="stock" type="xs:nonNegativeInteger"/>
+              <xs:element name="descripcion" type="xs:string"/>
+            </xs:sequence>
+            <!-- Cada producto debe tener un id único, como p001 -->
+            <xs:attribute name="id" type="xs:ID" use="required"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

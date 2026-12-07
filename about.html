@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Conoce quiénes somos en TecnoPlus, nuestra misión y nuestros horarios.">
+  <title>TecnoPlus | Nosotros</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <a href="index.html" class="logo">Tecno<span>Plus</span></a>
+    <nav aria-label="Menú principal">
+      <ul class="menu">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="about.html" aria-current="page">Nosotros</a></li>
+        <li><a href="catalog.html">Catálogo</a></li>
+        <li><a href="contact.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="contenido">
+      <h1>Sobre nosotros</h1>
+      <p>TecnoPlus es una tienda de tecnología creada para acercar los mejores equipos a todas las personas, con precios justos y buen servicio.</p>
+
+      <article class="tarjeta">
+        <h2>Nuestra misión</h2>
+        <p>Ofrecer productos de calidad y asesoría honesta para que cada cliente compre con confianza.</p>
+      </article>
+
+      <article class="tarjeta">
+        <h2>Nuestra visión</h2>
+        <p>Ser la tienda de tecnología preferida por nuestros clientes por nuestra confianza y atención.</p>
+      </article>
+    </section>
+
+    <section class="contenido">
+      <h2>Horarios de atención</h2>
+
+      <!-- TABLA ACCESIBLE:
+           - <caption> describe la tabla para lectores de pantalla
+           - <thead> y <tbody> separan encabezado y datos
+           - scope="col" y scope="row" indican qué celda encabeza qué -->
+      <table class="tabla" aria-describedby="nota-horario">
+        <caption>Horarios de atención por servicio</caption>
+        <thead>
+          <tr>
+            <th scope="col">Servicio</th>
+            <th scope="col">Días</th>
+            <th scope="col">Horario</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Ventas en tienda</th>
+            <td>Lunes a sábado</td>
+            <td>9:00 a. m. - 6:00 p. m.</td>
+          </tr>
+          <tr>
+            <th scope="row">Soporte técnico</th>
+            <td>Lunes a viernes</td>
+            <td>9:00 a. m. - 5:00 p. m.</td>
+          </tr>
+          <tr>
+            <th scope="row">Ventas en línea</th>
+            <td>Todos los días</td>
+            <td>24 horas</td>
+          </tr>
+        </tbody>
+      </table>
+      <p id="nota-horario" class="nota">Los horarios pueden cambiar en días feriados.</p>
+    </section>
+
+    <section class="contenido">
+      <article class="tarjeta autor">
+        <h2>El autor</h2>
+        <p><strong>Adrian Amado Urbaez Plata</strong>, estudiante de Ingeniería en Sistemas en la Universidad Católica Tecnológica de Barahona (UCATEBA). Este sitio es el proyecto final de Diseño de Páginas y Aplicaciones Web I.</p>
+      </article>
+    </section>
+
+    <section class="contenido">
+      <h2>Tecnologías usadas</h2>
+      <ul class="lista-tecnologias">
+        <li>HTML5 semántico y CSS externo con variables, Flexbox y Grid</li>
+        <li>XML validado con XSD y transformado con XSLT</li>
+        <li>JavaScript para el formulario y para cargar el catálogo</li>
+        <li>Publicación en GitHub Pages</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>&copy; 2026 Adrian Amado Urbaez Plata &middot; Ing. en Sistemas, UCATEBA &middot; Diseño de Páginas y Aplicaciones Web I</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Catálogo de productos de tecnología de TecnoPlus.">
+  <title>TecnoPlus | Catálogo</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <a href="index.html" class="logo">Tecno<span>Plus</span></a>
+    <nav aria-label="Menú principal">
+      <ul class="menu">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="about.html">Nosotros</a></li>
+        <li><a href="catalog.html" aria-current="page">Catálogo</a></li>
+        <li><a href="contact.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="contenido">
+      <h1>Catálogo de productos</h1>
+      <p>Estos productos se cargan automáticamente desde un archivo XML.</p>
+
+      <!-- Este contenedor está vacío a propósito.
+           En el Paso 5, el XSLT va a transformar datos.xml
+           y va a meter los productos aquí dentro. -->
+      <div id="catalogo" aria-live="polite">
+        <p>Cargando catálogo...</p>
+      </div>
+
+      <noscript>
+        <p>Para ver el catálogo necesitas activar JavaScript en tu navegador.</p>
+      </noscript>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>&copy; 2026 Adrian Amado Urbaez Plata &middot; Ing. en Sistemas, UCATEBA &middot; Diseño de Páginas y Aplicaciones Web I</p>
+  </footer>
+
+  <!-- Este script carga datos.xml, aplica catalogo.xsl y muestra el catálogo -->
+  <script src="js/catalogo.js"></script>
+</body>
+</html>
